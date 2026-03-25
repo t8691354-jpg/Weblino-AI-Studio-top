@@ -1,0 +1,9 @@
+{
+  "name": "AI SiteBuilder SaaS",
+  "description": "A powerful 1-click AI website builder platform with admin management, template system, and Gemini-powered generation.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

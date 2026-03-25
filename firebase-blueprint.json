@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "User email" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation date" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Template": {
+      "title": "Template",
+      "description": "Website templates added by admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "html": { "type": "string", "description": "Base HTML structure" },
+        "css": { "type": "string", "description": "Base CSS styles" },
+        "js": { "type": "string", "description": "Base JS functionality" },
+        "previewUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "html", "css", "js"]
+    },
+    "Website": {
+      "title": "Website",
+      "description": "Generated websites for users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "businessType": { "type": "string" },
+        "description": { "type": "string" },
+        "style": { "type": "string" },
+        "generatedCode": {
+          "type": "object",
+          "properties": {
+            "html": { "type": "string" },
+            "css": { "type": "string" },
+            "js": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "generatedCode"]
+    },
+    "ApiKey": {
+      "title": "ApiKey",
+      "description": "API keys managed by admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "key": { "type": "string" },
+        "service": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "key", "service"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "User profiles" },
+    "templates": { "schema": "Template", "description": "Admin templates" },
+    "websites": { "schema": "Website", "description": "Generated sites" },
+    "apiKeys": { "schema": "ApiKey", "description": "Platform API keys" }
+  }
+}
